@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LifeLink — Blood Donation Network</title>
+  <meta name="description" content="LifeLink — connect donors, recipients and hospitals" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <!-- external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand container">
+      <div class="logo">🩸B</div>
+      <div>
+        <div style="font-weight:800">Blood-Bridge</div>
+        <div style="font-size:12px;color:var(--muted)">Blood Donation Network</div>
+      </div>
+    </div>
+    <nav style="margin-right:28px">
+      <a href="#find" class="">Find Donor</a>
+      <a href="#register" class="cta" id="openRegister">Register as Donor</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="card">
+        <h1 class="headline">Be the reason someone gets a second chance.</h1>
+        <p class="sub">Register as a donor or search nearby donors by blood group and city. This is a frontend prototype — data is stored locally in your browser.</p>
+
+        <div class="actions">
+          <button class="btn primary" id="openRegister2">Register to Donate</button>
+          <button class="btn ghost" id="scrollToFind">Search Donors</button>
+        </div>
+
+        <div class="stats" aria-hidden>
+          <div class="stat"><strong id="stat-donors">0</strong><span>Registered donors</span></div>
+          <div class="stat"><strong id="stat-requests">0</strong><span>Requests made</span></div>
+          <div class="stat"><strong id="stat-cities">0</strong><span>Cities covered</span></div>
+        </div>
+
+        <p class="muted-note">Tip: This prototype uses browser storage to simulate records. For production you'd connect to a server + database and add verification (OTP) for phone numbers.</p>
+      </div>
+
+      <aside>
+        <div class="card" style="border-radius:16px;">
+          <h3 style="margin:0 0 10px">Quick actions</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button class="btn primary" id="quickRegister">Register Now</button>
+            <button class="btn" id="quickFind">Find O+</button>
+            <button class="btn ghost" id="downloadDemo">Export Donors (.json)</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Find donors -->
+    <section id="find" style="margin-top:18px">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h2 style="margin:0">Find Donors</h2>
+          <div style="font-size:13px;color:var(--muted)">Search by blood group & city</div>
+        </div>
+
+        <div class="search-panel" style="margin-top:12px">
+          <select id="filter-blood">
+            <option value="">All blood groups</option>
+            <option>O+</option>
+            <option>O-</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+          </select>
+          <input id="filter-city" placeholder="City or pincode (e.g., Delhi, 110001)" />
+          <button class="btn primary" id="btn-search">Search</button>
+          <button class="btn" id="btn-clear">Clear</button>
+        </div>
+
+        <div class="cards" id="results">
+          <!-- donor cards inserted here -->
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Made with ❤️ — LifeLink prototype</div>
+    </footer>
+  </main>
+
+  <!-- modal register -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Register as Blood Donor</h3>
+      <form id="donorForm">
+        <div class="form-grid" style="margin-top:12px">
+          <div>
+            <label for="fullname">Full Name</label>
+            <input id="fullname" required minlength="3" placeholder="e.g., Priya Sharma" />
+          </div>
+          <div>
+            <label for="age">Age</label>
+            <input id="age" type="number" min="18" max="70" required placeholder="Age" />
+          </div>
+
+          <div>
+            <label for="blood">Blood Group</label>
+            <select id="blood" required>
+              <option value="">Select</option>
+              <option>O+</option>
+              <option>O-</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+            </select>
+          </div>
+          <div>
+            <label for="gender">Gender</label>
+            <select id="gender">
+              <option value="">Prefer not to say</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="phone">Phone</label>
+            <input id="phone" required placeholder="10-digit phone" pattern="[0-9]{10}" />
+          </div>
+          <div>
+            <label for="city">City / Pincode</label>
+            <input id="city" required placeholder="e.g., Ghaziabad or 201002" />
+          </div>
+
+          <div class="full">
+            <label for="lastDonation">Last donation date (if any)</label>
+            <input id="lastDonation" type="date" />
+            <div class="muted-note">Donors are usually eligible again after ~90 days. You will see eligibility below.</div>
+          </div>
+
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px">
+          <button type="button" class="btn" id="closeModal">Cancel</button>
+          <button type="submit" class="btn primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- external script -->
+  <script src="script.js"></script>
+</body>
+</html>
