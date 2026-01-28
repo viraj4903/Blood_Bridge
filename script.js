@@ -3,7 +3,7 @@ const ID = (id) => document.getElementById(id);
 
 function cryptoRandom(){return (Date.now()+Math.floor(Math.random()*10000)).toString(36)}
 
-const DEMO = [
+const DEMO = [ 
   {id:cryptoRandom(), name:'Priya Sharma', age:27, blood:'O+', city:'Gorakhpur', phone:'9810012345', lastDonation:'2025-07-10'},
   {id:cryptoRandom(), name:'Amit Verma', age:32, blood:'B+', city:'Delhi', phone:'9876512340', lastDonation:'2025-03-01'},
   {id:cryptoRandom(), name:'Sneha Rao', age:24, blood:'A-', city:'Jaipur', phone:'9123412345', lastDonation:null},
